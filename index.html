@@ -1,90 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="M-Music — Your Music. Your World.">
-  <title>M-Music | Your Music. Your World.</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12"><meta name="description" content="M-Music — Your Music. Your World.">
+<title>M-Music</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">M</span><span>M-Music</span></a>
-      <p class="nav-label">MENU</p>
-      <nav>
-        <button class="nav-item active" data-view="home">⌂ <span>Home</span></button>
-        <button class="nav-item" data-view="search">⌕ <span>Search</span></button>
-        <button class="nav-item" data-view="library">▤ <span>Your Library</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <p class="nav-label">YOUR COLLECTION</p>
-        <button class="nav-item" data-view="liked">♡ <span>Liked Songs</span></button>
-        <div class="sidebar-note">Your sound. Your space.<br><span>Made for music lovers.</span></div>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">M</span> M-Music</div>
-        <div class="top-actions"><span class="greeting">Good music, good mood.</span><button class="profile" aria-label="Profile">M</button></div>
-      </header>
-
-      <section id="home-view" class="view">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">YOUR MUSIC. YOUR WORLD.</span>
-            <h1>Feel every<br><span>beat.</span></h1>
-            <p>Find your rhythm. Play what moves you.</p>
-            <button class="primary-btn" id="explore-btn">Explore music <span>→</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="disc"><div class="disc-center">M</div></div>
-            <div class="soundbar bar1"></div><div class="soundbar bar2"></div><div class="soundbar bar3"></div>
-          </div>
-        </div>
-
-        <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Popular tracks</h2></div></div>
-        <div class="track-list" id="track-list"></div>
-        <p class="disclaimer">Demo tracks are provided as placeholders. Add audio files you own or are licensed to use.</p>
-      </section>
-
-      <section id="search-view" class="view hidden">
-        <span class="eyebrow">FIND YOUR NEXT FAVOURITE</span><h1 class="page-title">Search</h1>
-        <input id="search-input" class="search-input" type="search" placeholder="Search tracks or artists..." autocomplete="off">
-        <div class="track-list" id="search-results"></div>
-      </section>
-
-      <section id="library-view" class="view hidden">
-        <span class="eyebrow">YOUR PERSONAL COLLECTION</span><h1 class="page-title">Your Library</h1>
-        <p class="empty-message">Your music collection will appear here.</p>
-      </section>
-
-      <section id="liked-view" class="view hidden">
-        <span class="eyebrow">ALL YOUR FAVOURITES</span><h1 class="page-title">Liked Songs</h1>
-        <div class="track-list" id="liked-list"></div>
-      </section>
-    </main>
-  </div>
-
-  <footer class="player">
-    <div class="now-playing">
-      <div class="mini-cover" id="current-cover">♪</div>
-      <div class="now-text"><strong id="current-title">Choose a track</strong><span id="current-artist">M-Music</span></div>
-      <button class="like-btn" id="current-like" aria-label="Like current track">♡</button>
-    </div>
-    <div class="player-center">
-      <div class="player-controls">
-        <button id="prev-btn" aria-label="Previous">|◀</button>
-        <button id="play-btn" class="play-btn" aria-label="Play">▶</button>
-        <button id="next-btn" aria-label="Next">▶|</button>
-      </div>
-      <div class="progress-row"><span id="current-time">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
-    </div>
-    <div class="player-extra"><span>♫</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
-    <audio id="audio"></audio>
-  </footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">M</span>M-Music</a>
+    <p class="nav-label">MENU</p>
+    <button class="nav-item active" data-view="home">⌂ <span>Home</span></button>
+    <button class="nav-item" data-view="search">⌕ <span>Search</span></button>
+    <button class="nav-item" data-view="library">▤ <span>Your Library</span></button>
+    <button class="nav-item" data-view="profile">● <span>Profile</span></button>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="back-btn" id="back-btn" aria-label="Go back">← Back</button>
+      <div class="top-actions"><span class="greeting">Your Music. Your World.</span><button class="profile" data-view="profile" aria-label="Open profile">M</button></div>
+    </header>
+    <section id="home-view" class="view">
+      <div class="hero"><div class="hero-copy"><span class="eyebrow">YOUR MUSIC. YOUR WORLD.</span><h1>Feel every<br><span>beat.</span></h1><p>Find your rhythm. Play what moves you.</p><button class="primary-btn" id="explore-btn">Explore music →</button></div><div class="hero-art"><div class="disc"><div class="disc-center">M</div></div></div></div>
+      <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Popular tracks</h2></div></div>
+      <div class="track-list" id="track-list"></div><p class="disclaimer">Demo tracks are placeholders. Add audio you own or are licensed to use.</p>
+    </section>
+    <section id="search-view" class="view hidden"><span class="eyebrow">FIND YOUR NEXT FAVOURITE</span><h1 class="page-title">Search</h1><input id="search-input" class="search-input" type="search" placeholder="Search tracks or artists..."><div class="track-list" id="search-results"></div></section>
+    <section id="library-view" class="view hidden"><span class="eyebrow">YOUR COLLECTION</span><h1 class="page-title">Your Library</h1><div class="track-list" id="library-list"></div></section>
+    <section id="profile-view" class="view hidden">
+      <span class="eyebrow">YOUR ACCOUNT</span><h1 class="page-title">Profile</h1>
+      <div class="profile-card"><div class="avatar" id="avatar">M</div><div><h2 id="user-name">Welcome to M-Music</h2><p id="user-email">Sign in to personalise your music experience.</p></div></div>
+      <button class="google-btn" id="google-login"><span class="google-g">G</span> Continue with Google</button>
+      <button class="signout-btn hidden" id="signout">Sign out</button>
+      <p class="auth-note" id="auth-note">Google sign-in needs your own Firebase project configuration. See README.md for setup.</p>
+    </section>
+  </main>
+</div>
+<nav class="bottom-nav">
+  <button class="bottom-item active" data-view="home"><span>⌂</span>Home</button>
+  <button class="bottom-item" data-view="search"><span>⌕</span>Search</button>
+  <button class="bottom-item" data-view="library"><span>▤</span>Library</button>
+  <button class="bottom-item" data-view="profile"><span>●</span>Profile</button>
+</nav>
+<footer class="player">
+  <div class="now-playing"><div class="mini-cover" id="current-cover">♪</div><div class="now-text"><strong id="current-title">Choose a track</strong><span id="current-artist">M-Music</span></div><button class="like-btn" id="current-like">♡</button></div>
+  <div class="player-center"><div class="player-controls"><button id="prev-btn">|◀</button><button id="play-btn" class="play-btn">▶</button><button id="next-btn">▶|</button></div><div class="progress-row"><span id="current-time">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+  <div class="player-extra">♫ <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div><audio id="audio"></audio>
+</footer>
+<script type="module" src="script.js"></script>
+</body></html>

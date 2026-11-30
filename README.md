@@ -1,23 +1,21 @@
-# M-Music
+# M-Music Starter v2
 
-A responsive starter music streaming interface built with HTML, CSS and vanilla JavaScript.
+Responsive music-streaming front-end with Home, Search, Library, Profile, bottom navigation, back navigation, a player UI, likes, and a Google sign-in integration scaffold.
 
-## Files
-- `index.html` — app structure
-- `style.css` — responsive dark theme
-- `script.js` — demo track list, search, likes and player controls
+## Upload/update on GitHub
+Replace the existing `index.html`, `style.css`, and `script.js` in your repository with these versions. Keep the repository root structure.
 
-## Run locally
-Open `index.html` in a browser, or use a local development server.
+## Enable Google sign-in (Firebase)
+1. Open https://console.firebase.google.com/ and create a project.
+2. Add a Web App to the project and copy its Firebase config.
+3. In Firebase Authentication → Sign-in method, enable Google.
+4. In Authentication → Settings → Authorized domains, add `spsoumya24.github.io`.
+5. Replace the placeholder values in `firebaseConfig` at the top of `script.js`.
+6. Commit the updated files to GitHub. Google login will then work.
 
-## Add your own audio
-In `script.js`, edit the `tracks` array and set `src` to a relative path such as `audio/my-song.mp3`. Put only audio you own or are licensed to stream in the `audio/` folder. Demo tracks have no audio source.
+Until Firebase is configured, the Google button displays setup guidance; it does not pretend to sign users in.
 
-## Publish with GitHub Pages
-1. Upload all project files to the root of your public GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose **main** and **/(root)**, then Save.
-5. Wait for GitHub Pages to publish your site.
+## Music
+The four listed tracks are demo placeholders and contain no audio. To play music, add audio files you own or are licensed to stream, then set each track's `src` in `script.js`, for example `audio/song-one.mp3`. Create an `audio` folder in the repository and upload those permitted files. Do not upload commercial copyrighted songs without permission.
 
-This is a front-end starter project, not a full commercial streaming backend. User accounts, secure uploads, licensed music catalogue, and production streaming infrastructure are future steps.
+This is a front-end starter, not a full streaming service backend. Secure user uploads, catalogue licensing, and production streaming infrastructure are later stages.
