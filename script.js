@@ -148,7 +148,9 @@ $("signout").addEventListener("click", () => auth && signOut(auth));
 if (auth) {
   onAuthStateChanged(auth, user => {
     if (user) {
-      $("user-name").textContent = user.displayName || "M-Music User";
+      const displayName = user.displayName || "User";
+      $("user-name").textContent = displayName;
+      $("header-greeting").textContent = `Hi, ${displayName} 👋`;
       $("user-email").textContent = user.email || "";
       $("avatar").innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Profile">` : (user.displayName || "M").slice(0, 1);
       $("google-login").classList.add("hidden");
@@ -156,6 +158,7 @@ if (auth) {
       $("auth-note").textContent = "আপনি Google Account দিয়ে Login করেছেন।";
     } else {
       $("user-name").textContent = "Welcome to M-Music";
+      $("header-greeting").textContent = "Hi, User 👋";
       $("user-email").textContent = "Sign in to personalise your music experience.";
       $("avatar").textContent = "M";
       $("google-login").classList.remove("hidden");

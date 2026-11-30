@@ -1,6 +1,6 @@
 # M-Music — বাংলা সেটআপ নির্দেশিকা
 
-এটি M-Music-এর Starter Website। এতে Home, Search, Library, Profile, Bottom Navigation, Back Navigation, Music Player UI এবং Google Login-এর Firebase সংযোগের প্রাথমিক ব্যবস্থা আছে।
+এটি M-Music-এর Starter Website। এতে Home, Search, Library, Profile, Bottom Navigation, Back Navigation, Music Player UI, ডান পাশে M-Music লোগোসহ ব্যক্তিগত Welcome বার্তা এবং Google Login-এর Firebase সংযোগের প্রাথমিক ব্যবস্থা আছে।
 
 ## ১. ZIP থেকে ফাইল বের করুন
 ZIP ফাইল Extract করলে `index.html`, `style.css`, `script.js` এবং `README.md` পাবেন।
@@ -11,10 +11,10 @@ ZIP ফাইল Extract করলে `index.html`, `style.css`, `script.js` এ
 3. নতুন ফাইলগুলো Upload করে Commit changes চাপুন।
 4. GitHub Pages কয়েক মিনিটের মধ্যে আপডেট প্রকাশ করবে।
 
-## ৩. Home পেজে Back বাটন
+## ৩. ডান পাশের Welcome বার্তা\nHome ও অন্যান্য পেজের উপরের ডান পাশে M-Music লোগো, `Hi, User 👋` এবং `Welcome to M-Music` দেখা যাবে। Google দিয়ে Login করলে `User`-এর জায়গায় Google Account-এর নাম দেখাবে। ওই অংশে চাপলে Profile পেজ খুলবে।\n\n## ৪. Home পেজে Back বাটন
 Home পেজে Back বাটন দেখানো হয় না। Search, Library বা Profile পেজে গেলে Back বাটন দেখা যাবে।
 
-## ৪. Google Login চালু করার নিয়ম
+## ৫. Google Login চালু করার নিয়ম
 1. https://console.firebase.google.com/ খুলে একটি Firebase Project তৈরি করুন।
 2. Project-এ একটি Web App যোগ করুন।
 3. Authentication → Sign-in method থেকে Google Provider Enable করুন।
@@ -25,7 +25,7 @@ Home পেজে Back বাটন দেখানো হয় না। Search, 
 
 Firebase Config না বসানো পর্যন্ত Google Login কাজ করবে না। শুধু বাটন দেখালেই Login চালু হয় না।
 
-## ৫. নিজের গান যোগ করার নিয়ম
+## ৬. নিজের গান যোগ করার নিয়ম
 1. Repository-তে `audio` নামে একটি Folder তৈরি করুন।
 2. নিজের তৈরি বা Streaming-এর অনুমতি আছে এমন MP3 ফাইল Upload করুন।
 3. `script.js`-এর `tracks` তালিকায় গানের `src`-এ ফাইলের ঠিকানা লিখুন। উদাহরণ: `audio/my-song.mp3`
@@ -33,7 +33,7 @@ Firebase Config না বসানো পর্যন্ত Google Login কা
 
 অনুমতি ছাড়া বাণিজ্যিক Copyright গান Upload বা Stream করবেন না।
 
-## ৬. ফাইলগুলোর কাজ
+## ৭. ফাইলগুলোর কাজ
 - `index.html` — ওয়েবসাইটের কাঠামো ও পেজ।
 - `style.css` — রং, ডিজাইন ও মোবাইলের Layout।
 - `script.js` — Navigation, Search, Player, Favourite ও Google Login।

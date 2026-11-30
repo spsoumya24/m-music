@@ -25,10 +25,11 @@
       <header class="topbar">
         <!-- বাংলা নির্দেশনা: Back বাটন শুধু Home ছাড়া অন্য পেজে দেখা যাবে। -->
         <button class="back-btn hidden" id="back-btn" aria-label="Go back">← Back</button>
-        <div class="top-actions">
-          <span class="greeting">Your Music. Your World.</span>
-          <button class="profile" data-view="profile" aria-label="Open profile">M</button>
-        </div>
+        <!-- বাংলা নির্দেশনা: ডান পাশে M-Music লোগো ও ব্যবহারকারীর নামসহ Welcome বার্তা। এটি চাপলে Profile পেজ খুলবে। -->
+        <button class="welcome-user" data-view="profile" aria-label="Open user profile">
+          <span class="welcome-logo">M</span>
+          <span class="welcome-copy"><strong id="header-greeting">Hi, User 👋</strong><small>Welcome to M-Music</small></span>
+        </button>
       </header>
 
       <!-- বাংলা নির্দেশনা: Home পেজে ব্যানার ও জনপ্রিয় গানের তালিকা থাকবে। -->

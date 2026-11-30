@@ -13,9 +13,12 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-
 .nav-item span{font-size:14px;font-weight:600}
 .nav-item.active,.nav-item:hover{background:var(--panel2);color:white}
 .main-content{flex:1;max-width:1400px;margin:auto;padding:0 38px 45px;min-width:0}
-.topbar{height:76px;display:flex;align-items:center;justify-content:space-between}
-.top-actions{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}
-.profile{border:0;background:#1b2a3c;color:var(--green);font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.topbar{height:76px;display:flex;align-items:center;justify-content:flex-end}
+.welcome-user{display:flex;align-items:center;gap:11px;border:1px solid #263244;background:#101722;padding:8px 14px 8px 8px;border-radius:15px;color:var(--text);text-align:left;cursor:pointer}
+.welcome-logo{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:linear-gradient(135deg,var(--green),#087eae);display:grid;place-items:center;color:#07120d;font:700 23px 'Space Grotesk'}
+.welcome-copy{display:flex;flex-direction:column;gap:3px}
+.welcome-copy strong{font:600 13px 'DM Sans';color:#f4f7fb}
+.welcome-copy small{font-size:11px;color:var(--muted)}
 /* বাংলা নির্দেশনা: Back বাটনের ডিজাইন; Home পেজে JavaScript দিয়ে এটি লুকানো থাকবে। */
 .back-btn{border:1px solid #293548;background:#111a27;color:#dce6f2;border-radius:20px;padding:8px 14px;cursor:pointer}
 .hero{min-height:320px;border-radius:24px;padding:42px 48px;position:relative;overflow:hidden;background:radial-gradient(circle at 78% 45%,#194d5a 0,#142d3b 24%,transparent 48%),linear-gradient(115deg,#142332,#111a2a 60%,#101923);display:flex;align-items:center}
@@ -67,7 +70,7 @@ input[type=range]{accent-color:var(--green)}
 /* বাংলা নির্দেশনা: মোবাইল স্ক্রিনে সাইডবার লুকিয়ে নিচে Home/Search/Library/Profile মেনু দেখানো হয়। */
 .bottom-nav{display:none}
 @media(max-width:760px){
- body{padding-bottom:225px}.sidebar{display:none}.main-content{padding:0 17px 35px}.topbar{height:65px}.greeting{display:none}
+ body{padding-bottom:225px}.sidebar{display:none}.main-content{padding:0 17px 35px}.topbar{height:65px}.welcome-user{padding:6px 10px 6px 6px;gap:8px}.welcome-logo{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:19px}.welcome-copy strong{font-size:12px}.welcome-copy small{font-size:10px}
  .hero{min-height:300px;padding:28px 24px}.hero h1{font-size:53px}.hero-art{right:-55px;opacity:.55;transform:translateY(-50%) scale(.8)}.hero-copy{max-width:78%}
  .player{grid-template-columns:1fr auto;gap:5px 12px;padding:10px 14px;min-height:126px;bottom:60px}
  .now-playing{grid-column:1;grid-row:1}.player-center{grid-column:1/3;grid-row:2;max-width:none}.player-extra{grid-column:2;grid-row:1}.player-extra input{width:55px}
