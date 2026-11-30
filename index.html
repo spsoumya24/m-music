@@ -23,9 +23,16 @@
 
     <main class="main-content">
       <header class="topbar">
-        <!-- বাংলা নির্দেশনা: Back বাটন শুধু Home ছাড়া অন্য পেজে দেখা যাবে। -->
-        <button class="back-btn hidden" id="back-btn" aria-label="Go back">← Back</button>
-        <!-- বাংলা নির্দেশনা: ডান পাশে M-Music লোগো ও ব্যবহারকারীর নামসহ Welcome বার্তা। এটি চাপলে Profile পেজ খুলবে। -->
+        <!-- বাংলা নির্দেশনা: বাম পাশে Premium রঙিন M-Music নাম, ডান পাশে ব্যবহারকারীর Greeting। -->
+        <div class="header-left">
+          <a class="premium-brand" href="#" data-view="home" aria-label="M-Music Home">
+            <span class="premium-brand-icon">M</span>
+            <span class="premium-brand-name"><span class="brand-m">M</span><span class="brand-dash">-</span><span class="brand-music">Music</span></span>
+          </a>
+          <!-- বাংলা নির্দেশনা: Home ছাড়া অন্য পেজে Back বাটন দেখা যাবে। -->
+          <button class="back-btn hidden" id="back-btn" aria-label="Go back">← Back</button>
+        </div>
+        <!-- বাংলা নির্দেশনা: Greeting-এ চাপ দিলে Profile পেজ খুলবে। -->
         <button class="welcome-user" data-view="profile" aria-label="Open user profile">
           <span class="welcome-logo">M</span>
           <span class="welcome-copy"><strong id="header-greeting">Hi, User 👋</strong><small>Welcome to M-Music</small></span>

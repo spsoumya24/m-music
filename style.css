@@ -79,3 +79,25 @@ input[type=range]{accent-color:var(--green)}
  .bottom-item span{font-size:20px}.bottom-item.active{color:var(--green)}
  .track-row{grid-template-columns:38px 1fr auto auto;padding:9px 7px;gap:9px}.cover{width:38px;height:38px}
 }
+
+/* বাংলা নির্দেশনা: Premium colourful app name বাম পাশে দেখানোর স্টাইল। */
+.topbar{justify-content:space-between;gap:12px}
+.header-left{display:flex;align-items:center;gap:12px;min-width:0}
+.premium-brand{display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap}
+.premium-brand-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#22e6a5 0%,#27bde4 52%,#8067ff 100%);color:#07120d;font:800 25px 'Space Grotesk';box-shadow:0 5px 22px #20d9a13b}
+.premium-brand-name{font:700 23px 'Space Grotesk';letter-spacing:-1.1px}
+.brand-m{color:#25e5a5}
+.brand-dash{color:#55c9e9}
+.brand-music{background:linear-gradient(90deg,#48c9ed 0%,#9b82ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){
+ .topbar{height:70px;gap:7px}
+ .header-left{gap:7px}
+ .premium-brand{gap:6px}
+ .premium-brand-icon{width:34px;height:34px;border-radius:10px;font-size:20px}
+ .premium-brand-name{font-size:19px;letter-spacing:-.8px}
+ .welcome-user{padding:5px 8px 5px 5px;gap:6px}
+ .welcome-logo{width:30px;height:30px;flex-basis:30px;border-radius:9px;font-size:17px}
+ .welcome-copy strong{font-size:10px}
+ .welcome-copy small{font-size:9px}
+ .back-btn{font-size:10px;padding:6px 8px}
+}
