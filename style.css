@@ -101,3 +101,32 @@ input[type=range]{accent-color:var(--green)}
  .welcome-copy small{font-size:9px}
  .back-btn{font-size:10px;padding:6px 8px}
 }
+
+/* বাংলা নির্দেশনা: ব্রাউজারের পুরোনো/ডিফল্ট লিংক স্টাইল যেন Premium Logo-কে নষ্ট না করে। */
+a.premium-brand, a.premium-brand:link, a.premium-brand:visited, a.premium-brand:hover, a.premium-brand:active{
+  color:inherit !important;
+  text-decoration:none !important;
+  border:0 !important;
+  outline:0;
+}
+.premium-brand-icon{
+  flex:0 0 42px;
+  color:#07120d !important;
+  text-decoration:none !important;
+}
+.premium-brand-name{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none !important;
+  color:#25e5a5 !important;
+}
+.brand-m{color:#25e5a5 !important}
+.brand-dash{color:#55c9e9 !important}
+.brand-music{
+  color:#8f82ff !important;
+  background:none !important;
+  -webkit-text-fill-color:#8f82ff !important;
+}
+@media(max-width:760px){
+  .premium-brand-icon{flex-basis:34px}
+}
