@@ -1,21 +1,42 @@
-# M-Music Starter v2
+# M-Music — বাংলা সেটআপ নির্দেশিকা
 
-Responsive music-streaming front-end with Home, Search, Library, Profile, bottom navigation, back navigation, a player UI, likes, and a Google sign-in integration scaffold.
+এটি M-Music-এর Starter Website। এতে Home, Search, Library, Profile, Bottom Navigation, Back Navigation, Music Player UI এবং Google Login-এর Firebase সংযোগের প্রাথমিক ব্যবস্থা আছে।
 
-## Upload/update on GitHub
-Replace the existing `index.html`, `style.css`, and `script.js` in your repository with these versions. Keep the repository root structure.
+## ১. ZIP থেকে ফাইল বের করুন
+ZIP ফাইল Extract করলে `index.html`, `style.css`, `script.js` এবং `README.md` পাবেন।
 
-## Enable Google sign-in (Firebase)
-1. Open https://console.firebase.google.com/ and create a project.
-2. Add a Web App to the project and copy its Firebase config.
-3. In Firebase Authentication → Sign-in method, enable Google.
-4. In Authentication → Settings → Authorized domains, add `spsoumya24.github.io`.
-5. Replace the placeholder values in `firebaseConfig` at the top of `script.js`.
-6. Commit the updated files to GitHub. Google login will then work.
+## ২. GitHub-এ আপডেট করুন
+1. আপনার GitHub Repository `m-music` খুলুন।
+2. পুরোনো `index.html`, `style.css` ও `script.js` ফাইল Replace করুন।
+3. নতুন ফাইলগুলো Upload করে Commit changes চাপুন।
+4. GitHub Pages কয়েক মিনিটের মধ্যে আপডেট প্রকাশ করবে।
 
-Until Firebase is configured, the Google button displays setup guidance; it does not pretend to sign users in.
+## ৩. Home পেজে Back বাটন
+Home পেজে Back বাটন দেখানো হয় না। Search, Library বা Profile পেজে গেলে Back বাটন দেখা যাবে।
 
-## Music
-The four listed tracks are demo placeholders and contain no audio. To play music, add audio files you own or are licensed to stream, then set each track's `src` in `script.js`, for example `audio/song-one.mp3`. Create an `audio` folder in the repository and upload those permitted files. Do not upload commercial copyrighted songs without permission.
+## ৪. Google Login চালু করার নিয়ম
+1. https://console.firebase.google.com/ খুলে একটি Firebase Project তৈরি করুন।
+2. Project-এ একটি Web App যোগ করুন।
+3. Authentication → Sign-in method থেকে Google Provider Enable করুন।
+4. Authentication → Settings → Authorized domains-এ `spsoumya24.github.io` যোগ করুন।
+5. Firebase Web App-এর Config কপি করুন।
+6. `script.js` ফাইলের শুরুতে `firebaseConfig` অংশে নিজের `apiKey`, `authDomain`, `projectId` ও `appId` বসান।
+7. পরিবর্তিত `script.js` GitHub-এ আবার Upload করে Commit করুন।
 
-This is a front-end starter, not a full streaming service backend. Secure user uploads, catalogue licensing, and production streaming infrastructure are later stages.
+Firebase Config না বসানো পর্যন্ত Google Login কাজ করবে না। শুধু বাটন দেখালেই Login চালু হয় না।
+
+## ৫. নিজের গান যোগ করার নিয়ম
+1. Repository-তে `audio` নামে একটি Folder তৈরি করুন।
+2. নিজের তৈরি বা Streaming-এর অনুমতি আছে এমন MP3 ফাইল Upload করুন।
+3. `script.js`-এর `tracks` তালিকায় গানের `src`-এ ফাইলের ঠিকানা লিখুন। উদাহরণ: `audio/my-song.mp3`
+4. গানের `title`, `artist` ও `symbol` নিজের মতো বদলান।
+
+অনুমতি ছাড়া বাণিজ্যিক Copyright গান Upload বা Stream করবেন না।
+
+## ৬. ফাইলগুলোর কাজ
+- `index.html` — ওয়েবসাইটের কাঠামো ও পেজ।
+- `style.css` — রং, ডিজাইন ও মোবাইলের Layout।
+- `script.js` — Navigation, Search, Player, Favourite ও Google Login।
+- `README.md` — বাংলা নির্দেশিকা।
+
+এটি এখন Front-end Starter। নিরাপদ Music Upload, পূর্ণ User Database, Licensed Music Catalogue এবং Production Streaming Server পরের ধাপে তৈরি করতে হবে।
