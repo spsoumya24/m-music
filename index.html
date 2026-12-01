@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#080b12">
   <meta name="description" content="M-Music — Your Music. Your World.">
   <title>M-Music</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <!-- বাংলা নির্দেশনা: বাম পাশের মেনু ডেস্কটপে দেখা যাবে। -->
@@ -80,9 +80,25 @@
           <div class="avatar" id="avatar">M</div>
           <div><h2 id="user-name">Welcome to M-Music</h2><p id="user-email">Sign in to personalise your music experience.</p></div>
         </div>
-        <button class="google-btn" id="google-login"><span class="google-g">G</span> Continue with Google</button>
-        <button class="signout-btn hidden" id="signout">Sign out</button>
-        <p class="auth-note" id="auth-note">Google sign-in needs your Firebase configuration. বাংলা সেটআপ নির্দেশনা README.md ফাইলে দেওয়া আছে।</p>
+        <!-- বাংলা নির্দেশনা: Google অথবা Email/Password দিয়ে Login করার অপশন। -->
+        <button class="google-btn" id="google-login" type="button"><span class="google-g">G</span> Continue with Google</button>
+        <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+        <form class="email-auth-form" id="email-auth-form">
+          <!-- বাংলা নির্দেশনা: নতুন Account তৈরির সময় নাম লিখবে; পুরোনো Account-এ এটি ফাঁকা রাখা যাবে। -->
+          <label for="auth-name">Your name <small>(for new accounts)</small></label>
+          <input id="auth-name" type="text" autocomplete="name" placeholder="Enter your name">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+          <div class="email-auth-actions">
+            <button class="primary-btn" id="email-login" type="submit">Sign in</button>
+            <button class="create-account-btn" id="email-register" type="button">Create account</button>
+          </div>
+          <button class="forgot-password-btn" id="forgot-password" type="button">Forgot password?</button>
+        </form>
+        <button class="signout-btn hidden" id="signout" type="button">Sign out</button>
+        <p class="auth-note" id="auth-note" role="status" aria-live="polite">Google অথবা Email দিয়ে Login করুন। নতুন হলে Create account চাপুন।</p>
       </section>
     </main>
   </div>

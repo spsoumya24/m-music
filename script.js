@@ -1,21 +1,33 @@
-// বাংলা নির্দেশনা: এই ফাইলের JavaScript দিয়ে মেনু, গান, পছন্দের তালিকা ও Google Login চালানো হয়।
+// বাংলা নির্দেশনা: এই ফাইলের JavaScript দিয়ে মেনু, গান, পছন্দের তালিকা এবং Firebase Login চালানো হয়।
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// বাংলা নির্দেশনা: Firebase Console থেকে পাওয়া নিজের Web App তথ্য এখানে বসাতে হবে।
+// বাংলা নির্দেশনা: এটি তোমার M-Music Firebase Web App-এর Config।
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCx3Srg0PO3awRCDCLXwiZX1UvtKPIRHTs",
+  authDomain: "m-music-2cab3.firebaseapp.com",
+  projectId: "m-music-2cab3",
+  storageBucket: "m-music-2cab3.firebasestorage.app",
+  messagingSenderId: "86058042226",
+  appId: "1:86058042226:web:7c8bcb78a0c428a3bf93eb",
+  measurementId: "G-QD1CMR297G"
 };
 
-// বাংলা নির্দেশনা: কনফিগারেশন না বসানো পর্যন্ত Google Login চালু হবে না।
-let auth = null;
-const configured = !Object.values(firebaseConfig).some(value => value.startsWith("YOUR_"));
-if (configured) auth = getAuth(initializeApp(firebaseConfig));
+// বাংলা নির্দেশনা: Firebase App এবং Authentication চালু করা হচ্ছে।
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-// বাংলা নির্দেশনা: এখানে নিজের বা ব্যবহারের অনুমতি আছে এমন গানের তথ্য যোগ করুন। Demo গানের src ফাঁকা।
+// বাংলা নির্দেশনা: এখানে নিজের তৈরি অথবা ব্যবহারের অনুমতি আছে এমন গানের তথ্য যোগ করো।
 const tracks = [
   {id:1,title:"Midnight Drive",artist:"M-Music Demo",src:"",symbol:"🌙"},
   {id:2,title:"Golden Hour",artist:"M-Music Demo",src:"",symbol:"☀️"},
@@ -27,6 +39,24 @@ let currentIndex = -1;
 let liked = JSON.parse(localStorage.getItem("mmusic-liked") || "[]");
 const $ = id => document.getElementById(id);
 const audio = $("audio");
+
+// বাংলা নির্দেশনা: Firebase-এর Error Code অনুযায়ী সহজ ভাষায় বার্তা দেখায়।
+function authErrorMessage(error) {
+  const messages = {
+    "auth/email-already-in-use": "এই Email দিয়ে আগে Account খোলা হয়েছে। Sign in করুন।",
+    "auth/invalid-email": "সঠিক Email Address লিখুন।",
+    "auth/weak-password": "Password কমপক্ষে ৬ অক্ষরের হতে হবে।",
+    "auth/user-not-found": "এই Email দিয়ে কোনো Account পাওয়া যায়নি।",
+    "auth/wrong-password": "Password সঠিক নয়।",
+    "auth/invalid-credential": "Email অথবা Password সঠিক নয়।",
+    "auth/popup-closed-by-user": "Google Login সম্পূর্ণ হওয়ার আগে Popup বন্ধ হয়েছে। আবার চেষ্টা করুন।",
+    "auth/popup-blocked": "Browser Popup Block করেছে। Popup Allow করে আবার চেষ্টা করুন।",
+    "auth/unauthorized-domain": "Firebase-এর Authorized domains-এ spsoumya24.github.io যোগ করতে হবে।",
+    "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।"
+  };
+  return messages[error.code] || `কাজটি সম্পন্ন হয়নি: ${error.message || "Unknown error"}`;
+}
 
 // বাংলা নির্দেশনা: নির্দিষ্ট HTML অংশে গানের তালিকা তৈরি করে।
 function renderTracks(target, items) {
@@ -40,7 +70,7 @@ function renderTracks(target, items) {
   items.forEach(track => {
     const row = document.createElement("div");
     row.className = "track-row";
-    row.innerHTML = `<div class="cover">${track.symbol}</div><div class="track-info"><strong></strong><span></span></div><button class="track-action ${liked.includes(track.id) ? "liked" : ""}">${liked.includes(track.id) ? "♥" : "♡"}</button><button class="play-track">▶</button>`;
+    row.innerHTML = `<div class="cover">${track.symbol}</div><div class="track-info"><strong></strong><span></span></div><button class="track-action ${liked.includes(track.id) ? "liked" : ""}" aria-label="Like track">${liked.includes(track.id) ? "♥" : "♡"}</button><button class="play-track" aria-label="Play track">▶</button>`;
     row.querySelector("strong").textContent = track.title;
     row.querySelector(".track-info span").textContent = track.artist;
     row.querySelector(".play-track").addEventListener("click", () => playTrack(track.id));
@@ -49,7 +79,7 @@ function renderTracks(target, items) {
   });
 }
 
-// বাংলা নির্দেশনা: গান নির্বাচন করে Player-এ দেখায়। src ফাঁকা থাকলে এটি Demo গান হিসেবে বার্তা দেখায়।
+// বাংলা নির্দেশনা: গান নির্বাচন করে Player-এ দেখায়। src ফাঁকা থাকলে Demo Track-এর বার্তা দেখায়।
 function playTrack(id) {
   const index = tracks.findIndex(track => track.id === id);
   if (index < 0) return;
@@ -66,7 +96,7 @@ function playTrack(id) {
   audio.play().catch(() => {});
 }
 
-// বাংলা নির্দেশনা: পছন্দের গান Local Storage-এ সেভ করে এবং তালিকা নতুন করে দেখায়।
+// বাংলা নির্দেশনা: পছন্দের গান Local Storage-এ সেভ করে তালিকা আপডেট করে।
 function toggleLike(id) {
   liked = liked.includes(id) ? liked.filter(item => item !== id) : [...liked, id];
   localStorage.setItem("mmusic-liked", JSON.stringify(liked));
@@ -81,7 +111,7 @@ function filterTracks() {
   return tracks.filter(track => `${track.title} ${track.artist}`.toLowerCase().includes(query));
 }
 
-// বাংলা নির্দেশনা: পেজ বদলায়। Home পেজে Back বাটন লুকানো থাকে, অন্য পেজে দেখা যায়।
+// বাংলা নির্দেশনা: পেজ বদলায়। Home পেজে Back বাটন লুকানো থাকে।
 function showView(view, addHistory = true) {
   document.querySelectorAll(".view").forEach(section => section.classList.add("hidden"));
   $(`${view}-view`)?.classList.remove("hidden");
@@ -92,12 +122,12 @@ function showView(view, addHistory = true) {
   if (addHistory) history.pushState({view}, "", `#${view}`);
 }
 
-// বাংলা নির্দেশনা: সাইডবার, প্রোফাইল আইকন এবং মোবাইলের নিচের মেনু থেকে পেজ খোলা যায়।
+// বাংলা নির্দেশনা: Sidebar, Profile Greeting এবং Bottom Navigation থেকে পেজ খোলা যায়।
 document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
 $("explore-btn").addEventListener("click", () => showView("search"));
 $("search-input").addEventListener("input", () => renderTracks("search-results", filterTracks()));
 
-// বাংলা নির্দেশনা: Back বাটন আগের পেজে ফেরায়। Home-এ এই বাটন দেখানো হয় না।
+// বাংলা নির্দেশনা: Back বাটন আগের পেজে ফেরায়; Home-এ Back বাটন দেখানো হয় না।
 $("back-btn").addEventListener("click", () => {
   if (history.state?.view && history.state.view !== "home") history.back();
   else showView("home");
@@ -130,42 +160,118 @@ function formatTime(seconds) {
   return Number.isFinite(seconds) ? `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}` : "0:00";
 }
 
-// বাংলা নির্দেশনা: Firebase ঠিকভাবে সেটআপ করা থাকলে Google Account দিয়ে Login করা যাবে।
+// বাংলা নির্দেশনা: Google Account দিয়ে Login করার ব্যবস্থা।
 $("google-login").addEventListener("click", async () => {
-  if (!auth) {
-    $("auth-note").textContent = "Google Login চালু করতে README.md-এর বাংলা Firebase নির্দেশনা অনুসরণ করুন।";
+  $("auth-note").textContent = "Google Login করা হচ্ছে...";
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({prompt: "select_account"});
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    $("auth-note").textContent = authErrorMessage(error);
+  }
+});
+
+// বাংলা নির্দেশনা: Email এবং Password দিয়ে নতুন Account তৈরি করে।
+$("email-register").addEventListener("click", async () => {
+  const name = $("auth-name").value.trim();
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+  if (!name) {
+    $("auth-note").textContent = "নতুন Account খুলতে Your name লিখুন।";
+    $("auth-name").focus();
+    return;
+  }
+  if (!email || !password) {
+    $("auth-note").textContent = "Email এবং Password লিখুন।";
+    return;
+  }
+  $("auth-note").textContent = "নতুন Account তৈরি হচ্ছে...";
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, {displayName: name});
+    // বাংলা নির্দেশনা: নতুন নামটি Header ও Profile-এ সঙ্গে সঙ্গে দেখানো হচ্ছে।
+    $("user-name").textContent = name;
+    $("header-greeting").textContent = `Hi, ${name} 👋`;
+    $("avatar").textContent = name.slice(0, 1).toUpperCase();
+    $("auth-note").textContent = "তোমার M-Music Account তৈরি হয়েছে!";
+  } catch (error) {
+    $("auth-note").textContent = authErrorMessage(error);
+  }
+});
+
+// বাংলা নির্দেশনা: আগে থেকে Account থাকলে Email ও Password দিয়ে Login করে।
+$("email-auth-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+  $("auth-note").textContent = "Email দিয়ে Login করা হচ্ছে...";
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    $("auth-note").textContent = "সফলভাবে Login হয়েছে। Welcome to M-Music!";
+  } catch (error) {
+    $("auth-note").textContent = authErrorMessage(error);
+  }
+});
+
+// বাংলা নির্দেশনা: Password ভুলে গেলে Email-এ Reset Link পাঠায়।
+$("forgot-password").addEventListener("click", async () => {
+  const email = $("auth-email").value.trim();
+  if (!email) {
+    $("auth-note").textContent = "Password Reset Link পাঠাতে আগে Email লিখুন।";
+    $("auth-email").focus();
     return;
   }
   try {
-    await signInWithPopup(auth, new GoogleAuthProvider());
+    await sendPasswordResetEmail(auth, email);
+    $("auth-note").textContent = "Password Reset Link তোমার Email-এ পাঠানো হয়েছে। Inbox/Spam দেখো।";
   } catch (error) {
-    $("auth-note").textContent = "Login করা যায়নি: " + error.message;
+    $("auth-note").textContent = authErrorMessage(error);
   }
 });
-$("signout").addEventListener("click", () => auth && signOut(auth));
 
-// বাংলা নির্দেশনা: Login হলে ব্যবহারকারীর নাম, Email ও Profile ছবি দেখায়।
-if (auth) {
-  onAuthStateChanged(auth, user => {
-    if (user) {
-      const displayName = user.displayName || "User";
-      $("user-name").textContent = displayName;
-      $("header-greeting").textContent = `Hi, ${displayName} 👋`;
-      $("user-email").textContent = user.email || "";
-      $("avatar").innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Profile">` : (user.displayName || "M").slice(0, 1);
-      $("google-login").classList.add("hidden");
-      $("signout").classList.remove("hidden");
-      $("auth-note").textContent = "আপনি Google Account দিয়ে Login করেছেন।";
+// বাংলা নির্দেশনা: Logout বাটনে চাপ দিলে Firebase Account থেকে Sign out হয়।
+$("signout").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    $("auth-note").textContent = "তুমি M-Music থেকে Logout করেছো।";
+  } catch (error) {
+    $("auth-note").textContent = authErrorMessage(error);
+  }
+});
+
+// বাংলা নির্দেশনা: Login থাকলে নাম, Email ও Profile ছবি দেখায়; Logout থাকলে Guest তথ্য দেখায়।
+onAuthStateChanged(auth, user => {
+  if (user) {
+    const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "User");
+    $("user-name").textContent = displayName;
+    $("header-greeting").textContent = `Hi, ${displayName} 👋`;
+    $("user-email").textContent = user.email || "";
+    $("avatar").innerHTML = "";
+    if (user.photoURL) {
+      const image = document.createElement("img");
+      image.src = user.photoURL;
+      image.alt = "Profile";
+      $("avatar").appendChild(image);
     } else {
-      $("user-name").textContent = "Welcome to M-Music";
-      $("header-greeting").textContent = "Hi, User 👋";
-      $("user-email").textContent = "Sign in to personalise your music experience.";
-      $("avatar").textContent = "M";
-      $("google-login").classList.remove("hidden");
-      $("signout").classList.add("hidden");
+      $("avatar").textContent = displayName.slice(0, 1).toUpperCase();
     }
-  });
-}
+    $("google-login").classList.add("hidden");
+    $("email-auth-form").classList.add("hidden");
+    document.querySelector(".auth-divider").classList.add("hidden");
+    $("signout").classList.remove("hidden");
+    $("auth-note").textContent = "তুমি M-Music-এ Login করা অবস্থায় আছো।";
+  } else {
+    $("user-name").textContent = "Welcome to M-Music";
+    $("header-greeting").textContent = "Hi, User 👋";
+    $("user-email").textContent = "Sign in to personalise your music experience.";
+    $("avatar").textContent = "M";
+    $("google-login").classList.remove("hidden");
+    $("email-auth-form").classList.remove("hidden");
+    document.querySelector(".auth-divider").classList.remove("hidden");
+    $("signout").classList.add("hidden");
+  }
+});
 
 // বাংলা নির্দেশনা: ওয়েবসাইট প্রথমবার খুললে Home পেজ এবং Popular Tracks দেখায়।
 renderTracks("track-list", tracks);
