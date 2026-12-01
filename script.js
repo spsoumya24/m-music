@@ -43,19 +43,19 @@ const audio = $("audio");
 // বাংলা নির্দেশনা: Firebase-এর Error Code অনুযায়ী সহজ ভাষায় বার্তা দেখায়।
 function authErrorMessage(error) {
   const messages = {
-    "auth/email-already-in-use": "এই Email দিয়ে আগে Account খোলা হয়েছে। Sign in করুন।",
-    "auth/invalid-email": "সঠিক Email Address লিখুন।",
-    "auth/weak-password": "Password কমপক্ষে ৬ অক্ষরের হতে হবে।",
-    "auth/user-not-found": "এই Email দিয়ে কোনো Account পাওয়া যায়নি।",
-    "auth/wrong-password": "Password সঠিক নয়।",
-    "auth/invalid-credential": "Email অথবা Password সঠিক নয়।",
-    "auth/popup-closed-by-user": "Google Login সম্পূর্ণ হওয়ার আগে Popup বন্ধ হয়েছে। আবার চেষ্টা করুন।",
-    "auth/popup-blocked": "Browser Popup Block করেছে। Popup Allow করে আবার চেষ্টা করুন।",
-    "auth/unauthorized-domain": "Firebase-এর Authorized domains-এ spsoumya24.github.io যোগ করতে হবে।",
-    "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
-    "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।"
+    "auth/email-already-in-use": "An account already exists with this email. Please sign in.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Password must be at least 6 characters long.",
+    "auth/user-not-found": "No account was found with this email address.",
+    "auth/wrong-password": "The password is incorrect.",
+    "auth/invalid-credential": "The email or password is incorrect.",
+    "auth/popup-closed-by-user": "The sign-in window was closed before Google sign-in finished. Please try again.",
+    "auth/popup-blocked": "Your browser blocked the sign-in popup. Allow popups and try again.",
+    "auth/unauthorized-domain": "Add spsoumya24.github.io to Firebase Authorized domains.",
+    "auth/network-request-failed": "Check your internet connection and try again.",
+    "auth/too-many-requests": "Too many attempts. Please try again later."
   };
-  return messages[error.code] || `কাজটি সম্পন্ন হয়নি: ${error.message || "Unknown error"}`;
+  return messages[error.code] || `Something went wrong: ${error.message || "Unknown error"}`;
 }
 
 // বাংলা নির্দেশনা: নির্দিষ্ট HTML অংশে গানের তালিকা তৈরি করে।
@@ -64,7 +64,7 @@ function renderTracks(target, items) {
   if (!element) return;
   element.innerHTML = "";
   if (!items.length) {
-    element.innerHTML = '<p class="auth-note">এখনও কোনো গান নেই।</p>';
+    element.innerHTML = '<p class="auth-note">No tracks are available yet.</p>';
     return;
   }
   items.forEach(track => {
@@ -89,7 +89,7 @@ function playTrack(id) {
   $("current-artist").textContent = track.artist;
   $("current-cover").textContent = track.symbol;
   if (!track.src) {
-    alert("এটি একটি Demo Track। script.js ফাইলে নিজের অনুমতিপ্রাপ্ত অডিও ফাইলের ঠিকানা যোগ করুন।");
+    alert("This is a demo track. Add the path to an audio file you are authorized to use in script.js.");
     return;
   }
   audio.src = track.src;
@@ -162,7 +162,7 @@ function formatTime(seconds) {
 
 // বাংলা নির্দেশনা: Google Account দিয়ে Login করার ব্যবস্থা।
 $("google-login").addEventListener("click", async () => {
-  $("auth-note").textContent = "Google Login করা হচ্ছে...";
+  $("auth-note").textContent = "Signing in with Google...";
   try {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({prompt: "select_account"});
@@ -178,15 +178,15 @@ $("email-register").addEventListener("click", async () => {
   const email = $("auth-email").value.trim();
   const password = $("auth-password").value;
   if (!name) {
-    $("auth-note").textContent = "নতুন Account খুলতে Your name লিখুন।";
+    $("auth-note").textContent = "Enter your name to create a new account.";
     $("auth-name").focus();
     return;
   }
   if (!email || !password) {
-    $("auth-note").textContent = "Email এবং Password লিখুন।";
+    $("auth-note").textContent = "Please enter your email and password.";
     return;
   }
-  $("auth-note").textContent = "নতুন Account তৈরি হচ্ছে...";
+  $("auth-note").textContent = "Creating your account...";
   try {
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, {displayName: name});
@@ -194,7 +194,7 @@ $("email-register").addEventListener("click", async () => {
     $("user-name").textContent = name;
     $("header-greeting").textContent = `Hi, ${name} 👋`;
     $("avatar").textContent = name.slice(0, 1).toUpperCase();
-    $("auth-note").textContent = "তোমার M-Music Account তৈরি হয়েছে!";
+    $("auth-note").textContent = "Your M-Music account has been created successfully!";
   } catch (error) {
     $("auth-note").textContent = authErrorMessage(error);
   }
@@ -205,10 +205,10 @@ $("email-auth-form").addEventListener("submit", async event => {
   event.preventDefault();
   const email = $("auth-email").value.trim();
   const password = $("auth-password").value;
-  $("auth-note").textContent = "Email দিয়ে Login করা হচ্ছে...";
+  $("auth-note").textContent = "Signing in with email...";
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    $("auth-note").textContent = "সফলভাবে Login হয়েছে। Welcome to M-Music!";
+    $("auth-note").textContent = "You are signed in successfully. Welcome to M-Music!";
   } catch (error) {
     $("auth-note").textContent = authErrorMessage(error);
   }
@@ -218,13 +218,13 @@ $("email-auth-form").addEventListener("submit", async event => {
 $("forgot-password").addEventListener("click", async () => {
   const email = $("auth-email").value.trim();
   if (!email) {
-    $("auth-note").textContent = "Password Reset Link পাঠাতে আগে Email লিখুন।";
+    $("auth-note").textContent = "Enter your email address to receive a password reset link.";
     $("auth-email").focus();
     return;
   }
   try {
     await sendPasswordResetEmail(auth, email);
-    $("auth-note").textContent = "Password Reset Link তোমার Email-এ পাঠানো হয়েছে। Inbox/Spam দেখো।";
+    $("auth-note").textContent = "A password reset link has been sent to your email. Check your inbox or spam folder.";
   } catch (error) {
     $("auth-note").textContent = authErrorMessage(error);
   }
@@ -234,7 +234,7 @@ $("forgot-password").addEventListener("click", async () => {
 $("signout").addEventListener("click", async () => {
   try {
     await signOut(auth);
-    $("auth-note").textContent = "তুমি M-Music থেকে Logout করেছো।";
+    $("auth-note").textContent = "You have signed out of M-Music.";
   } catch (error) {
     $("auth-note").textContent = authErrorMessage(error);
   }
@@ -260,7 +260,7 @@ onAuthStateChanged(auth, user => {
     $("email-auth-form").classList.add("hidden");
     document.querySelector(".auth-divider").classList.add("hidden");
     $("signout").classList.remove("hidden");
-    $("auth-note").textContent = "তুমি M-Music-এ Login করা অবস্থায় আছো।";
+    $("auth-note").textContent = "You are currently signed in to M-Music.";
   } else {
     $("user-name").textContent = "Welcome to M-Music";
     $("header-greeting").textContent = "Hi, User 👋";

@@ -1,60 +1,51 @@
-# M-Music — বাংলা সেটআপ নির্দেশিকা
+# M-Music — Setup Guide
 
-এটি M-Music-এর আপডেট করা Starter Website। এতে Home, Search, Library, Profile, Bottom Navigation, Music Player, Premium রঙিন M-Music Header, Google Login, Email/Password Registration ও Login, Password Reset এবং Logout রয়েছে।
+This is the updated M-Music starter website. It includes Home, Search, Library, Profile, bottom navigation, a music player, a premium colourful M-Music header, Google sign-in, email/password registration and sign-in, password reset, and sign-out.
 
-## ১. ZIP থেকে ফাইল বের করুন
+## 1. Extract the ZIP
+Extract the ZIP file. You will find `index.html`, `style.css`, `script.js`, and `README.md`.
 
-ZIP Extract করলে `index.html`, `style.css`, `script.js` এবং `README.md` পাবেন।
+## 2. Update GitHub
+1. Open the `m-music` GitHub repository: https://github.com/spsoumya24/m-music
+2. Replace the existing `index.html`, `style.css`, `script.js`, and `README.md` files.
+3. Upload the updated files.
+4. Select **Commit changes**.
+5. Wait a few minutes for GitHub Pages to publish the update.
 
-## ২. GitHub-এ আপডেট করুন
+## 3. Check Firebase Authentication
+In the Firebase project `m-music-2cab3`:
+1. Open **Authentication → Sign-in method**.
+2. Confirm that **Google** and **Email/Password** providers are enabled.
+3. Keep Email/Password enabled. Email link (passwordless) sign-in is not required.
 
-1. GitHub Repository `m-music` খুলুন: https://github.com/spsoumya24/m-music
-2. পুরোনো `index.html`, `style.css`, `script.js` ও `README.md` ফাইল Replace করুন।
-3. নতুন ফাইলগুলো Upload করুন।
-4. **Commit changes** চাপুন।
-5. GitHub Pages আপডেট হতে কয়েক মিনিট অপেক্ষা করুন।
+## 4. Add an Authorized Domain
+1. Open **Authentication → Settings → Authorized domains**.
+2. If `spsoumya24.github.io` is not listed, select Add domain and add it.
+3. Save the change.
 
-## ৩. Firebase Authentication চালু আছে কি না দেখুন
+## 5. How Sign-in Works
+- **Continue with Google:** Select a Google Account to sign in.
+- **Create account:** Enter your name, email, and a password with at least 6 characters.
+- **Sign in:** Existing users can sign in with their email and password.
+- **Forgot password?:** Enter your email and select this option to receive a password reset link.
+- **Sign out:** Sign out from the Profile page.
+- After sign-in, the header displays the user's name and the Profile section displays the email or Google profile picture.
 
-Firebase Project `m-music-2cab3`-এ গিয়ে:
+## 6. Add Your Own Music
+1. Create a folder named `audio` in the repository.
+2. Upload MP3 files that you created or are authorized to use.
+3. In the `tracks` list in `script.js`, set the `src` value to the file path, for example `audio/my-song.mp3`.
+4. Update the track's `title`, `artist`, and `symbol` as needed.
 
-1. **Authentication → Sign-in method** খুলুন।
-2. **Google** এবং **Email/Password** Provider Enabled আছে কি না নিশ্চিত করুন।
-3. Email/Password চালু থাকবে। Email link (passwordless) চালু করা বাধ্যতামূলক নয়।
+Do not upload or stream copyrighted commercial music without permission. Demo tracks have an empty `src` value and will not play actual audio.
 
-## ৪. Authorized Domain যোগ করুন
+## 7. File Descriptions
+- `index.html` — Website structure, pages, and sign-in form.
+- `style.css` — Theme colours, premium design, and mobile layout.
+- `script.js` — Navigation, search, player, favourites, and Firebase Authentication.
+- `README.md` — Setup instructions.
 
-1. **Authentication → Settings → Authorized domains** খুলুন।
-2. `spsoumya24.github.io` তালিকায় না থাকলে Add domain দিয়ে যোগ করুন।
-3. Save করুন।
-
-## ৫. Login কীভাবে কাজ করবে
-
-- **Continue with Google:** Google Account নির্বাচন করে Login করবে।
-- **Create account:** নতুন Account খুলতে নাম, Email এবং কমপক্ষে ৬ অক্ষরের Password লিখে Create account চাপবে।
-- **Sign in:** আগে থেকে Account থাকলে Email ও Password দিয়ে Login করবে।
-- **Forgot password?:** Email লিখে এই বাটনে চাপলে Password Reset Link পাঠানো হবে।
-- **Sign out:** Login করা অবস্থায় Profile পেজ থেকে Logout করা যাবে।
-- Login হলে Header-এ ব্যবহারকারীর নাম এবং Profile অংশে Email/Google Profile Picture দেখাবে।
-
-## ৬. নিজের গান যোগ করার নিয়ম
-
-1. Repository-তে `audio` নামে Folder তৈরি করুন।
-2. নিজের তৈরি অথবা ব্যবহারের অনুমতি আছে এমন MP3 ফাইল Upload করুন।
-3. `script.js`-এর `tracks` তালিকায় `src`-এ ফাইলের ঠিকানা লিখুন। উদাহরণ: `audio/my-song.mp3`
-4. গানের `title`, `artist` ও `symbol` নিজের মতো বদলান।
-
-অনুমতি ছাড়া বাণিজ্যিক Copyright গান Upload বা Stream করবেন না। Demo Tracks-এর `src` ফাঁকা থাকায় সেগুলো প্রকৃত অডিও চালাবে না।
-
-## ৭. ফাইলগুলোর কাজ
-
-- `index.html` — ওয়েবসাইটের কাঠামো, পেজ এবং Login Form।
-- `style.css` — রং, Premium ডিজাইন ও মোবাইল Layout।
-- `script.js` — Navigation, Search, Player, Favourite এবং Firebase Authentication।
-- `README.md` — বাংলা সেটআপ নির্দেশিকা।
-
-## ৮. গুরুত্বপূর্ণ নিরাপত্তা ও Free ব্যবহারের কথা
-
-- Firebase Web Config-এর API Key ওয়েব অ্যাপে ব্যবহারের জন্য তৈরি; তবুও Google Cloud Console-এ API Key-তে Website Referrer Restriction এবং প্রয়োজনীয় API Restriction সেট করা ভালো। কোনো Service Account Private Key বা Admin SDK Secret কখনো ওয়েবসাইটে রাখবেন না।
-- Google ও Email/Password Authentication-এর জন্য Firebase-এর বর্তমান Plan/Usage Limits প্রযোজ্য। Phone OTP যুক্ত করা হয়নি, কারণ SMS পাঠালে খরচ হতে পারে।
-- এই আপডেট Front-end Authentication যুক্ত করে। Music Upload, User Database/Rules এবং Licensed Music Streaming Server আলাদা করে তৈরি করতে হবে।
+## 8. Security and Free-tier Notes
+- The Firebase Web Config API key is designed for use in a web app. Still, configure Website Referrer Restrictions and the required API restrictions in Google Cloud Console. Never place a Service Account Private Key or Admin SDK secret in the website.
+- Firebase pricing and usage limits apply to Google and Email/Password Authentication. Phone OTP has not been added because SMS delivery may incur charges.
+- This update provides front-end authentication. Music uploads, user database/security rules, and a licensed music streaming server must be developed separately.
