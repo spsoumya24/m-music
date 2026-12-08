@@ -61,3 +61,19 @@ Do not upload or stream copyrighted commercial music without permission. Demo tr
 
 ## 10. Important: Add Real Audio Before Testing
 The four built-in tracks are placeholders with empty audio paths. Background playback cannot be tested until you add an MP3 file that you own or are licensed to use, then set its `src` path in `script.js` as described in Section 6.
+
+
+## 11. Added DJ Box Lover Track
+- The player track list includes `Pani Me Chini Jaise Ghole Raja Ji`.
+- Its audio path points to the uploaded file in `audio/`.
+- Keep the track in the public repository only if you have permission for both the remix and any underlying composition/recording used in it.
+
+
+## 12. Automatic Music Library
+- A GitHub Actions workflow scans the `audio/` folder whenever MP3 files are added or updated.
+- It generates `audio/tracks.json` automatically and commits the catalogue.
+- The website fetches that catalogue and displays uploaded MP3 files without manually editing `script.js`.
+- One-time setup: upload the included `.github/workflows/build-music-library.yml` file and replace the included `script.js`.
+- In GitHub, open **Settings → Actions → General → Workflow permissions** and allow **Read and write permissions** if repository policy requires it.
+- After setup, add permitted MP3 files inside `audio/`, commit the upload, then wait for the workflow and GitHub Pages deployment to finish.
+- Only upload music you own or are licensed/authorized to distribute. Public GitHub repositories make uploaded audio publicly accessible.

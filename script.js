@@ -35,6 +35,32 @@ const tracks = [
   {id:4,title:"Electric Dreams",artist:"M-Music Demo",src:"",symbol:"⚡"}
 ];
 
+// বাংলা নির্দেশনা: GitHub Actions audio ফোল্ডারের MP3 থেকে tracks.json বানাবে;
+// ওয়েবসাইট সেই তালিকা নিজে লোড করবে। নতুন গান যোগ করতে script.js বদলাতে হবে না।
+async function loadUploadedTracks() {
+  try {
+    const response = await fetch("audio/tracks.json", {cache: "no-store"});
+    if (!response.ok) return;
+    const uploadedTracks = await response.json();
+    if (!Array.isArray(uploadedTracks)) return;
+    const validTracks = uploadedTracks
+      .filter(track => track && track.title && track.src)
+      .map((track, index) => ({
+        id: `uploaded-${track.id || index}`,
+        title: track.title,
+        artist: track.artist || "M-Music Library",
+        src: track.src,
+        symbol: track.symbol || "🎧"
+      }));
+    tracks.push(...validTracks);
+    renderTracks("track-list", tracks);
+    if (location.hash === "#search") renderTracks("search-results", filterTracks());
+    if (location.hash === "#library") renderTracks("library-list", tracks.filter(track => liked.includes(track.id)));
+  } catch (error) {
+    // বাংলা নির্দেশনা: Manifest তৈরি না থাকলেও Demo tracks স্বাভাবিকভাবে দেখাবে।
+  }
+}
+
 let currentIndex = -1;
 let liked = JSON.parse(localStorage.getItem("mmusic-liked") || "[]");
 const $ = id => document.getElementById(id);
@@ -340,4 +366,5 @@ onAuthStateChanged(auth, user => {
 
 // বাংলা নির্দেশনা: ওয়েবসাইট প্রথমবার খুললে Home পেজ এবং Popular Tracks দেখায়।
 renderTracks("track-list", tracks);
+loadUploadedTracks();
 showView("home", false);
