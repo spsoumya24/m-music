@@ -39,6 +39,66 @@ let currentIndex = -1;
 let liked = JSON.parse(localStorage.getItem("mmusic-liked") || "[]");
 const $ = id => document.getElementById(id);
 const audio = $("audio");
+audio.preload = "metadata";
+
+// বাংলা নির্দেশনা: সমর্থিত ব্রাউজারে Lock Screen/Notification-এর Media Controls চালু করে।
+function updateMediaSession(track) {
+  if (!("mediaSession" in navigator) || !track) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title,
+      artist: track.artist,
+      album: "M-Music"
+    });
+  } catch (error) {
+    // বাংলা নির্দেশনা: কোনো ব্রাউজারে MediaMetadata না থাকলে মূল Player চলতে থাকবে।
+  }
+}
+
+function updateMediaPosition() {
+  if (!("mediaSession" in navigator) || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+  try {
+    navigator.mediaSession.setPositionState({
+      duration: audio.duration,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(audio.currentTime, audio.duration)
+    });
+  } catch (error) {
+    // বাংলা নির্দেশনা: Position State সমর্থিত না হলেও গান চালানো বন্ধ হবে না।
+  }
+}
+
+// বাংলা নির্দেশনা: ফোনের Lock Screen/Notification থেকে Play, Pause, Next, Previous ও Seek করা যাবে।
+function setupMediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  const actions = {
+    play: () => audio.play().catch(() => {}),
+    pause: () => audio.pause(),
+    previoustrack: () => $("prev-btn").click(),
+    nexttrack: () => $("next-btn").click(),
+    seekbackward: details => {
+      audio.currentTime = Math.max(0, audio.currentTime - (details.seekOffset || 10));
+      updateMediaPosition();
+    },
+    seekforward: details => {
+      if (Number.isFinite(audio.duration)) {
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + (details.seekOffset || 10));
+        updateMediaPosition();
+      }
+    },
+    seekto: details => {
+      if (Number.isFinite(audio.duration) && Number.isFinite(details.seekTime)) {
+        audio.currentTime = Math.max(0, Math.min(audio.duration, details.seekTime));
+        updateMediaPosition();
+      }
+    }
+  };
+  Object.entries(actions).forEach(([action, handler]) => {
+    try { navigator.mediaSession.setActionHandler(action, handler); } catch (error) {}
+  });
+}
+
+setupMediaSession();
 
 // বাংলা নির্দেশনা: Firebase-এর Error Code অনুযায়ী সহজ ভাষায় বার্তা দেখায়।
 function authErrorMessage(error) {
@@ -155,7 +215,12 @@ audio.addEventListener("timeupdate", () => {
 $("progress").addEventListener("input", event => {
   if (audio.duration) audio.currentTime = audio.duration * Number(event.target.value) / 100;
 });
-audio.addEventListener("ended", () => $("next-btn").click());
+audio.addEventListener("loadedmetadata", updateMediaPosition);
+audio.addEventListener("durationchange", updateMediaPosition);
+audio.addEventListener("ended", () => {
+  if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
+  $("next-btn").click();
+});
 function formatTime(seconds) {
   return Number.isFinite(seconds) ? `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}` : "0:00";
 }

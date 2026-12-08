@@ -49,3 +49,15 @@ Do not upload or stream copyrighted commercial music without permission. Demo tr
 - The Firebase Web Config API key is designed for use in a web app. Still, configure Website Referrer Restrictions and the required API restrictions in Google Cloud Console. Never place a Service Account Private Key or Admin SDK secret in the website.
 - Firebase pricing and usage limits apply to Google and Email/Password Authentication. Phone OTP has not been added because SMS delivery may incur charges.
 - This update provides front-end authentication. Music uploads, user database/security rules, and a licensed music streaming server must be developed separately.
+
+
+## 9. Background Playback (New)
+- The web player now integrates the browser Media Session API where supported.
+- While an authorized audio file is playing, supported browsers can show track information and Play/Pause/Next/Previous/seek controls in the notification shade or lock screen.
+- Start playback with the on-page Play button first. Mobile browsers may require this user gesture.
+- Background playback and lock-screen controls vary by browser, Android version, battery settings, and device manufacturer. This GitHub Pages version cannot guarantee uninterrupted playback on every phone.
+- For a full native Android experience comparable to a dedicated music app, M-Music will need an Android app build using AndroidX Media3 `MediaSessionService`.
+- YouTube links must use YouTube's official embedded player and remain subject to YouTube's playback, advertising, and background-playback rules. This update does not extract audio from YouTube.
+
+## 10. Important: Add Real Audio Before Testing
+The four built-in tracks are placeholders with empty audio paths. Background playback cannot be tested until you add an MP3 file that you own or are licensed to use, then set its `src` path in `script.js` as described in Section 6.
