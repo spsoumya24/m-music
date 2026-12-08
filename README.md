@@ -85,3 +85,13 @@ The four built-in tracks are placeholders with empty audio paths. Background pla
 - The equalizer is applied to the HTML audio player, not to YouTube embedded playback.
 - Web Audio starts after a user interaction and may not be supported by every browser/device.
 - If audio files are served cross-origin, the host must provide suitable CORS headers; same-origin GitHub Pages audio files are the recommended setup.
+
+
+## YouTube Music & Shorts Player
+
+- Open Search and use **Search YouTube** to find a song or video on YouTube.
+- Copy the YouTube video or Shorts URL, paste it into the URL field, and press **Play**.
+- Standard videos use a 16:9 player; Shorts links use a vertical 9:16 player.
+- Use **Full-Screen Shorts** or the YouTube player's own full-screen control.
+- Playback is through YouTube's official embedded player. This update does not extract YouTube audio, remove ads, or guarantee background playback. Some videos may block embedding because of the uploader's settings.
+- The YouTube player is separate from M-Music's local MP3 player and its equalizer.

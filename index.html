@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#080b12">
   <meta name="description" content="M-Music — Your Music. Your World.">
   <title>M-Music</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <!-- বাংলা নির্দেশনা: বাম পাশের মেনু ডেস্কটপে দেখা যাবে। -->
@@ -63,6 +63,28 @@
         <h1 class="page-title">Search</h1>
         <input id="search-input" class="search-input" type="search" placeholder="Search tracks or artists...">
         <div class="track-list" id="search-results"></div>
+
+        <!-- বাংলা নির্দেশনা: YouTube-এ গান খোঁজা ও অফিসিয়াল Player-এ চালানোর অংশ। -->
+        <section class="youtube-section" aria-label="YouTube music and videos">
+          <span class="eyebrow">WATCH & LISTEN</span>
+          <h2>YouTube Music & Shorts</h2>
+          <p class="youtube-help">Search YouTube, then paste a video or Shorts link below to play it here.</p>
+          <div class="youtube-search-row">
+            <input id="youtube-search-input" class="search-input" type="search" placeholder="Search YouTube songs or artists...">
+            <button id="youtube-search-btn" class="primary-btn" type="button">Search YouTube</button>
+          </div>
+          <div class="youtube-load-row">
+            <input id="youtube-url-input" class="search-input" type="url" placeholder="Paste YouTube video or Shorts URL...">
+            <button id="youtube-load-btn" class="primary-btn" type="button">Play</button>
+          </div>
+          <div class="youtube-player-shell hidden" id="youtube-player-shell">
+            <div class="youtube-player-heading"><strong id="youtube-player-label">YouTube Player</strong><button id="youtube-fullscreen-btn" type="button">⛶ Full Screen</button></div>
+            <div class="youtube-frame-wrap" id="youtube-frame-wrap">
+              <iframe id="youtube-frame" title="YouTube player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="youtube-help" id="youtube-player-note">Playback is provided by the official YouTube player.</p>
+          </div>
+        </section>
       </section>
 
       <!-- বাংলা নির্দেশনা: Library পেজে পছন্দের গানগুলো দেখানো হবে। -->
@@ -147,6 +169,6 @@
     </section>
     <audio id="audio" preload="metadata" playsinline></audio>
   </footer>
-  <script type="module" src="script.js?v=9"></script>
+  <script type="module" src="script.js?v=10"></script>
 </body>
 </html>

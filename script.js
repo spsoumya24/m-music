@@ -301,6 +301,78 @@ document.querySelectorAll("[data-view]").forEach(button => button.addEventListen
 $("explore-btn").addEventListener("click", () => showView("search"));
 $("search-input").addEventListener("input", () => renderTracks("search-results", filterTracks()));
 
+// বাংলা নির্দেশনা: YouTube Search নতুন ট্যাবে অফিসিয়াল YouTube ফলাফল খোলে।
+$("youtube-search-btn").addEventListener("click", () => {
+  const query = $("youtube-search-input").value.trim();
+  if (!query) {
+    $("youtube-search-input").focus();
+    return;
+  }
+  window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
+});
+$("youtube-search-input").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("youtube-search-btn").click();
+});
+
+// বাংলা নির্দেশনা: YouTube ভিডিও ও Shorts URL থেকে Video ID বের করে অফিসিয়াল Embed Player চালায়।
+function parseYouTubeUrl(value) {
+  try {
+    const url = new URL(value.trim());
+    const host = url.hostname.replace(/^www\./, "").replace(/^m\./, "");
+    let videoId = "";
+    let isShort = false;
+    if (host === "youtu.be") videoId = url.pathname.split("/").filter(Boolean)[0] || "";
+    else if (host.endsWith("youtube.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      if (url.pathname === "/watch") videoId = url.searchParams.get("v") || "";
+      else if (parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") {
+        videoId = parts[1] || "";
+        isShort = parts[0] === "shorts";
+      }
+    }
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return null;
+    return {videoId, isShort};
+  } catch (error) {
+    return null;
+  }
+}
+
+function loadYouTubeVideo() {
+  const parsed = parseYouTubeUrl($("youtube-url-input").value);
+  const note = $("youtube-player-note");
+  if (!parsed) {
+    note.textContent = "Please paste a valid YouTube video or Shorts link.";
+    $("youtube-url-input").focus();
+    return;
+  }
+  const shell = $("youtube-player-shell");
+  const frame = $("youtube-frame");
+  const wrap = $("youtube-frame-wrap");
+  shell.classList.remove("hidden");
+  wrap.classList.toggle("is-short", parsed.isShort);
+  $("youtube-player-label").textContent = parsed.isShort ? "YouTube Shorts" : "YouTube Video / Song";
+  $("youtube-fullscreen-btn").textContent = parsed.isShort ? "⛶ Full-Screen Shorts" : "⛶ Full Screen";
+  note.textContent = parsed.isShort
+    ? "Shorts layout enabled. Use the YouTube player controls or Full Screen button."
+    : "Playback is provided by the official YouTube player.";
+  frame.src = `https://www.youtube-nocookie.com/embed/${parsed.videoId}?playsinline=1&rel=0`;
+  shell.scrollIntoView({behavior: "smooth", block: "start"});
+}
+$("youtube-load-btn").addEventListener("click", loadYouTubeVideo);
+$("youtube-url-input").addEventListener("keydown", event => {
+  if (event.key === "Enter") loadYouTubeVideo();
+});
+$("youtube-fullscreen-btn").addEventListener("click", async () => {
+  const frame = $("youtube-frame");
+  try {
+    if (frame.requestFullscreen) await frame.requestFullscreen();
+    else if (frame.webkitEnterFullscreen) frame.webkitEnterFullscreen();
+    else $("youtube-player-note").textContent = "Use the Full Screen control inside the YouTube player on this device.";
+  } catch (error) {
+    $("youtube-player-note").textContent = "Tap the Full Screen icon inside the YouTube player.";
+  }
+});
+
 // বাংলা নির্দেশনা: Back বাটন আগের পেজে ফেরায়; Home-এ Back বাটন দেখানো হয় না।
 $("back-btn").addEventListener("click", () => {
   if (history.state?.view && history.state.view !== "home") history.back();
