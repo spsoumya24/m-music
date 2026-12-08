@@ -1,1 +1,65 @@
-y
+name: Build music library manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audio/**/*.mp3'
+      - 'audio/**/*.MP3'
+      - '.github/workflows/build-music-library.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-library:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate track catalogue from audio folder
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import quote
+
+          audio_dir = Path("audio")
+          tracks = []
+          for path in sorted(audio_dir.rglob("*")):
+              if not path.is_file() or path.suffix.lower() != ".mp3":
+                  continue
+              # Ignore the placeholder file and generated manifest.
+              if path.name == ".gitkeep":
+                  continue
+              title = path.stem.replace("_", " ").replace("-", " ").strip()
+              relative_src = quote(path.as_posix(), safe="/")
+              tracks.append({
+                  "id": path.as_posix(),
+                  "title": title,
+                  "artist": "M-Music Library",
+                  "src": relative_src,
+                  "symbol": "🎧"
+              })
+
+          audio_dir.mkdir(exist_ok=True)
+          (audio_dir / "tracks.json").write_text(
+              json.dumps(tracks, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(f"Generated catalogue with {len(tracks)} MP3 track(s).")
+          PY
+
+      - name: Commit updated catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/tracks.json
+          if git diff --cached --quiet; then
+            echo "No catalogue changes."
+          else
+            git commit -m "Auto-update music library"
+            git push
+          fi
