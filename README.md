@@ -77,3 +77,11 @@ The four built-in tracks are placeholders with empty audio paths. Background pla
 - In GitHub, open **Settings → Actions → General → Workflow permissions** and allow **Read and write permissions** if repository policy requires it.
 - After setup, add permitted MP3 files inside `audio/`, commit the upload, then wait for the workflow and GitHub Pages deployment to finish.
 - Only upload music you own or are licensed/authorized to distribute. Public GitHub repositories make uploaded audio publicly accessible.
+
+
+## 13. Real 5-Band Audio Equalizer
+- Added a Web Audio API equalizer with 60 Hz, 230 Hz, 910 Hz, 3.6 kHz, and 14 kHz bands.
+- Includes Normal, Bass Boost, Pop, Rock, Classical, and Jazz presets plus manual band controls.
+- The equalizer is applied to the HTML audio player, not to YouTube embedded playback.
+- Web Audio starts after a user interaction and may not be supported by every browser/device.
+- If audio files are served cross-origin, the host must provide suitable CORS headers; same-origin GitHub Pages audio files are the recommended setup.

@@ -67,6 +67,94 @@ const $ = id => document.getElementById(id);
 const audio = $("audio");
 audio.preload = "metadata";
 
+// বাংলা নির্দেশনা: Web Audio API দিয়ে বাস্তব 5-band Equalizer তৈরি করা হচ্ছে।
+let eqContext = null;
+let eqSource = null;
+let eqFilters = [];
+const eqFrequencies = [60, 230, 910, 3600, 14000];
+const eqPresets = {
+  normal: [0, 0, 0, 0, 0],
+  bass: [7, 5, 0, 0, 2],
+  pop: [-1, 2, 4, 2, -1],
+  rock: [5, 3, -1, 3, 5],
+  classical: [4, 2, -1, 2, 4],
+  jazz: [4, 2, -2, 2, 4]
+};
+
+function setupEqualizer() {
+  if (eqContext) {
+    if (eqContext.state === "suspended") eqContext.resume().catch(() => {});
+    return true;
+  }
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    $("eq-note").textContent = "Audio equalizer is not supported by this browser.";
+    return false;
+  }
+  try {
+    eqContext = new AudioContextClass();
+    eqSource = eqContext.createMediaElementSource(audio);
+    eqFilters = eqFrequencies.map((frequency, index) => {
+      const filter = eqContext.createBiquadFilter();
+      filter.type = index === 0 ? "lowshelf" : index === 4 ? "highshelf" : "peaking";
+      filter.frequency.value = frequency;
+      filter.Q.value = 1;
+      filter.gain.value = 0;
+      return filter;
+    });
+    eqSource.connect(eqFilters[0]);
+    for (let i = 0; i < eqFilters.length - 1; i++) eqFilters[i].connect(eqFilters[i + 1]);
+    eqFilters[eqFilters.length - 1].connect(eqContext.destination);
+    $("eq-note").textContent = "Equalizer ready. Adjust the bands while music plays.";
+    return true;
+  } catch (error) {
+    $("eq-note").textContent = "Equalizer could not start in this browser.";
+    return false;
+  }
+}
+
+function setEqualizer(values, activePreset = null) {
+  values.forEach((value, index) => {
+    const slider = document.querySelector(`[data-eq-band="${index}"]`);
+    if (slider) {
+      slider.value = value;
+      slider.nextElementSibling.textContent = `${value} dB`;
+    }
+    if (eqFilters[index]) eqFilters[index].gain.setTargetAtTime(Number(value), eqContext.currentTime, 0.03);
+  });
+  document.querySelectorAll("[data-eq-preset]").forEach(button => {
+    button.classList.toggle("active", button.dataset.eqPreset === activePreset);
+  });
+}
+
+function initEqualizerControls() {
+  $("equalizer-toggle").addEventListener("click", () => {
+    const panel = $("equalizer-panel");
+    const opening = panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !opening);
+    $("equalizer-toggle").setAttribute("aria-expanded", String(opening));
+    if (opening) setupEqualizer();
+  });
+  $("eq-close").addEventListener("click", () => {
+    $("equalizer-panel").classList.add("hidden");
+    $("equalizer-toggle").setAttribute("aria-expanded", "false");
+  });
+  document.querySelectorAll("[data-eq-preset]").forEach(button => {
+    button.addEventListener("click", () => {
+      const preset = button.dataset.eqPreset;
+      if (setupEqualizer()) setEqualizer(eqPresets[preset], preset);
+    });
+  });
+  document.querySelectorAll("[data-eq-band]").forEach(slider => {
+    slider.addEventListener("input", () => {
+      if (!setupEqualizer()) return;
+      const values = [...document.querySelectorAll("[data-eq-band]")].map(input => Number(input.value));
+      setEqualizer(values, null);
+    });
+  });
+}
+initEqualizerControls();
+
 // বাংলা নির্দেশনা: সমর্থিত ব্রাউজারে Lock Screen/Notification-এর Media Controls চালু করে।
 function updateMediaSession(track) {
   if (!("mediaSession" in navigator) || !track) return;

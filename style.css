@@ -148,3 +148,28 @@ a.premium-brand, a.premium-brand:link, a.premium-brand:visited, a.premium-brand:
  .profile-card{padding:17px;gap:13px}
  .email-auth-actions{grid-template-columns:1fr 1fr}
 }
+
+
+/* বাংলা নির্দেশনা: Player-এর Real 5-band Equalizer panel-এর ডিজাইন। */
+.player-extra{position:relative}
+.equalizer-toggle{border:1px solid #344258;background:#172333;color:#dce7f4;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.equalizer-toggle[aria-expanded="true"]{border-color:var(--green);color:var(--green)}
+.equalizer-panel{position:fixed;right:24px;bottom:100px;width:min(370px,calc(100vw - 28px));z-index:30;padding:17px;background:#111a27;border:1px solid #2b3a50;border-radius:17px;box-shadow:0 18px 55px #0009;color:#f3f7fc}
+.eq-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.eq-heading strong{font:700 17px 'Space Grotesk'}
+.eq-heading button{border:0;background:none;color:#dce7f4;font-size:25px;cursor:pointer}
+.eq-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.eq-presets button{border:1px solid #344258;background:#1a2636;color:#c9d4e2;border-radius:20px;padding:6px 9px;font-size:10px;cursor:pointer}
+.eq-presets button.active{background:#1bd875;color:#07130c;border-color:#1bd875;font-weight:800}
+.eq-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.eq-bands label{display:flex;flex-direction:column;align-items:center;gap:9px;color:#aebacc;font-size:10px}
+.eq-bands input{height:112px;width:22px;writing-mode:vertical-lr;direction:rtl;accent-color:var(--green)}
+.eq-bands output{font-size:10px;color:#f3f7fc;font-variant-numeric:tabular-nums}
+.eq-note{font-size:10px;color:#91a0b3;margin:12px 0 0}
+@media(max-width:760px){
+ .player{overflow:visible}
+ .player-extra{gap:6px}
+ .equalizer-toggle{padding:6px 8px;font-size:10px}
+ .equalizer-panel{right:10px;bottom:205px;width:calc(100vw - 48px)}
+ .eq-bands input{height:95px}
+}
