@@ -153,7 +153,7 @@ class MainActivity : Activity() {
             setHintTextColor(0xFF77809B.toInt())
             setTextColor(WHITE)
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setPadding(dp(13), dp(11), dp(13), dp(11))
             setBackgroundColor(SURFACE)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
