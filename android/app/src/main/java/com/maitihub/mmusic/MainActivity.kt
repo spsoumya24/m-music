@@ -512,7 +512,7 @@ class MainActivity : Activity() {
         parent.removeAllViews()
         val range = eq.bandLevelRange
         val min = range[0].toInt()
-        val max = range[1].toInt()
+        val maxLevel = range[1].toInt()
         for (i in 0 until eq.numberOfBands.toInt()) {
             val band = i.toShort()
             val centerHz = eq.getCenterFreq(band) / 1000
@@ -535,7 +535,7 @@ class MainActivity : Activity() {
             top.addView(dbValue)
             row.addView(top)
             val seek = SeekBar(this).apply {
-                max = max - min
+                setMax(maxLevel - min)
                 progress = (eq.getBandLevel(band).toInt() - min).coerceIn(0, this.max)
                 progressTintList = android.content.res.ColorStateList.valueOf(PURPLE)
                 thumbTintList = android.content.res.ColorStateList.valueOf(PINK)
