@@ -17,6 +17,10 @@
         android:theme="@style/AppTheme">
 
         <activity
+            android:name=".WebsiteActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"

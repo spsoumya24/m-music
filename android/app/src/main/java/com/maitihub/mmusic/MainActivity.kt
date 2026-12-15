@@ -321,6 +321,7 @@ class MainActivity : Activity() {
         }
 
         pageContent.addView(makeButton("♫  EQUALIZER", SURFACE).apply { setOnClickListener { navigate(Page.EQUALIZER) } }, matchWrap().apply { topMargin = dp(18) })
+        pageContent.addView(makeButton("OPEN WEBSITE", SURFACE).apply { setOnClickListener { startActivity(Intent(this@MainActivity, WebsiteActivity::class.java)) } }, matchWrap().apply { topMargin = dp(8) })
     }
 
     private fun renderNowPlayingCard(parent: LinearLayout) {
