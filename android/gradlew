@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
-# Small Gradle bootstrap for this starter project (downloads Gradle 8.13 once).
+# Small Gradle bootstrap for the M-Music Android project.
 set -eu
 VERSION="8.13"
-BASE="${GRADLE_USER_HOME:-$HOME/.gradle}/mmusic-bootstrap"
+BASE="${GRADLE_USER_HOME:-$HOME/.gradle}/m-music-bootstrap"
 DIST="$BASE/gradle-$VERSION"
 ARCHIVE="$BASE/gradle-$VERSION-bin.zip"
 

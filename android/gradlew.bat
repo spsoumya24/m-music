@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set VERSION=8.13
-set BASE=%USERPROFILE%\.gradle\mmusic-bootstrap
+set BASE=%USERPROFILE%\.gradle\m-music-bootstrap
 set DIST=%BASE%\gradle-%VERSION%
 set ARCHIVE=%BASE%\gradle-%VERSION%-bin.zip
 if not exist "%DIST%\bin\gradle.bat" (

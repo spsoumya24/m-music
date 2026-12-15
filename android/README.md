@@ -1,43 +1,55 @@
-# M-Music Android (Starter)
+# M-Music Android — Version 1.1.0
 
-This is the native Android starter module for the existing `spsoumya24/m-music` repository. It is placed in the `android/` folder so the existing GitHub Pages website at the repository root remains separate and intact.
+Native Android music/video player in the existing `spsoumya24/m-music` repository. The Android project stays inside the `android/` folder, so the repository's existing website files at the root are left separate.
 
-## Current starter features
+## Included in v1.1
 
-- Select local audio and video files using Android's document picker.
-- Background audio playback using AndroidX Media3 `MediaSessionService`.
-- Media notification and lock-screen playback controls.
-- Picture-in-Picture for supported video playback on Android 8.0+.
-- Play direct HTTP(S) media streams, including MP4 and HLS URLs.
+- Redesigned dark/purple M-Music home screen and bottom navigation.
+- Scan and list audio files stored on the phone (Android media permission is requested when the user scans).
+- Search local tracks by title, artist, or album.
+- Favorites saved locally on the device.
+- A local `My Playlist` saved locally on the device.
+- Five-band Android Equalizer when the device audio effects service supports it.
+- Sleep timer: pause playback after 15, 30, 45, 60, or 90 minutes.
+- Open individual audio and video files with Android's document picker.
+- Play direct HTTP(S) MP4/HLS/audio URLs that the user owns or is authorized to play.
+- Background playback, media notification/lock-screen controls, and Picture-in-Picture for video.
 
-## Important scope note
+## Features that still need setup
 
-This is a small native media-player starter, not yet the complete M-Music streaming product. Online catalog/search, user accounts, Google sign-in, user uploads, cloud storage, playlists synced across devices, and a licensed music catalog/backend still need to be implemented. It does not extract YouTube audio, bypass ads, or provide unauthorized background playback. Use only audio/video you own or are authorized to play.
+### Google and email sign-in
+
+The profile screen explains the setup requirement. Native Firebase sign-in is not enabled until the Android application is registered in the Firebase project and the matching `google-services.json` is added. Do not copy a web API key or service-account key into the Android source.
+
+### Online music catalog and downloads
+
+A real online catalog requires a music provider/API and distribution rights for its recordings. This version deliberately does not fabricate a catalog or download copyrighted music from third-party services. Direct streaming is limited to URLs the user is authorized to play.
+
+### Cloud playlists and uploads
+
+Favorites and `My Playlist` in v1.1 are stored on the current phone only. Cross-device sync and user uploads need a backend, authentication, storage rules, and a hosting/bandwidth plan.
 
 ## Build
 
-1. Install Android Studio, Android SDK Platform 36, and JDK 17.
-2. Open this `android/` folder as a project in Android Studio.
-3. Allow Gradle to download the Android Gradle Plugin and AndroidX Media3 dependencies.
-4. Run the `app` configuration on an Android device (Android 6.0/API 23 or later) or emulator.
-5. To create a debug APK, select **Build > Build Bundle(s) / APK(s) > Build APK(s)**. The output is normally `app/build/outputs/apk/debug/app-debug.apk`.
+- Android Studio with Android SDK Platform 36
+- JDK 17
+- Gradle 8.13 (the included `gradlew` bootstrap downloads it on first use)
 
-## Project details
+Open the `android/` folder in Android Studio, allow Gradle Sync, then select **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Debug APK output:
 
-- Display name: M-Music
+`app/build/outputs/apk/debug/app-debug.apk`
+
+GitHub Actions can also build the APK using the workflow at `.github/workflows/android-build.yml` in the repository root.
+
+## Technical details
+
 - Application ID: `com.maitihub.mmusic`
-- Kotlin and Java target: 17
-- Compile / target SDK: 36
-- Minimum SDK: 23
+- Version: `1.1.0` (versionCode 2)
+- Minimum Android: 6.0 / API 23
+- Compile/Target SDK: 36
 - Android Gradle Plugin: 8.13.2
-- Gradle: 8.13
+- Kotlin: 2.2.10
 - AndroidX Media3: 1.11.1
-
-The `gradlew` script bootstraps Gradle 8.13 if a wrapper distribution is not already cached.
-
-## OpenAI API
-
-An OpenAI API key is not required for normal playback. Never embed a private API key in a public Android app.
 
 ## License
 
